@@ -85,7 +85,7 @@ def home():
     conn = get_db()
     try:
         with conn.cursor() as cur:
-            cur.execute("SELECT * FROM announcements ORDER BY created_at DESC, id DESC LIMIT 3")
+            cur.execute("SELECT * FROM announcements ORDER BY created_at DESC, id_announcement DESC LIMIT 3")
             announcements = cur.fetchall()
     finally:
         conn.close()
@@ -109,7 +109,7 @@ def announcements():
     conn = get_db()
     try:
         with conn.cursor() as cur:
-            cur.execute("SELECT * FROM announcements ORDER BY created_at DESC, id DESC")
+            cur.execute("SELECT * FROM announcements ORDER BY created_at DESC, id_announcement DESC")
             rows = cur.fetchall()
     finally:
         conn.close()
